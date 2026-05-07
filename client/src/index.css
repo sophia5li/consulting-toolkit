@@ -1,0 +1,179 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+body {
+  background-color: #F7F5F0;
+  color: #1C1C1A;
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1.7;
+}
+
+/* ── Spinner ── */
+@keyframes tk-spin {
+  to { transform: rotate(360deg); }
+}
+.tk-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: tk-spin 0.65s linear infinite;
+  flex-shrink: 0;
+}
+
+/* ── Output panel fade-in ── */
+@keyframes tk-fade-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.tk-fade-up {
+  animation: tk-fade-up 0.4s ease forwards;
+}
+
+/* ── RAID table row hover ── */
+.tk-raid-row:hover td {
+  background-color: #F2F0EB !important;
+  transition: background-color 0.12s ease;
+}
+
+/* ── Textarea placeholder ── */
+.tk-textarea::placeholder {
+  color: #6B6B67;
+  font-style: italic;
+}
+
+/* ── Textarea focus ring ── */
+.tk-textarea:focus {
+  outline: none;
+  border-color: #3D6B5A !important;
+  box-shadow: 0 0 0 3px rgba(61, 107, 90, 0.08);
+}
+
+/* ── Load sample notes button ── */
+.tk-load-btn {
+  background: none;
+  border: none;
+  color: #3D6B5A;
+  cursor: pointer;
+  font-size: 13px;
+  font-family: 'DM Sans', sans-serif;
+  font-weight: 500;
+  padding: 0;
+  letter-spacing: 0.01em;
+  transition: opacity 0.15s ease;
+}
+.tk-load-btn:hover {
+  text-decoration: underline;
+  opacity: 0.85;
+}
+
+/* ── Tab buttons ── */
+.tk-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 0;
+  margin-right: 28px;
+  transition: color 0.15s ease, border-color 0.15s ease;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.tk-tab:hover {
+  color: #3D6B5A;
+}
+.tk-tab-active {
+  border-bottom-color: #3D6B5A;
+  color: #3D6B5A;
+}
+.tk-tab-inactive {
+  color: #6B6B67;
+}
+
+/* ── Generate button ── */
+.tk-btn-generate {
+  background: #3D6B5A;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 12px 28px;
+  border-radius: 6px;
+  transition: background-color 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  letter-spacing: 0.01em;
+}
+.tk-btn-generate:hover:not(:disabled) {
+  background: #2E5244;
+}
+.tk-btn-generate:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ── Outline action button ── */
+.tk-btn-outline {
+  background: #fff;
+  border: 1px solid #E8E5DF;
+  color: #1C1C1A;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: border-color 0.15s ease, color 0.15s ease;
+  letter-spacing: 0.01em;
+}
+.tk-btn-outline:hover {
+  border-color: #BBBAB5;
+}
+.tk-btn-outline-success {
+  border-color: #3D6B5A;
+  color: #3D6B5A;
+}
+
+/* ── Filled action button (PDF) ── */
+.tk-btn-filled {
+  background: #3D6B5A;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 6px;
+  transition: background-color 0.15s ease;
+  letter-spacing: 0.01em;
+}
+.tk-btn-filled:hover {
+  background: #2E5244;
+}
+
+/* ── Mobile responsive ── */
+@media (max-width: 640px) {
+  .tk-btn-generate {
+    width: 100%;
+    justify-content: center;
+  }
+  .tk-action-row {
+    flex-direction: column;
+  }
+  .tk-action-row button {
+    width: 100%;
+    justify-content: center;
+  }
+}
